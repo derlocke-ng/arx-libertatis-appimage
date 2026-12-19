@@ -86,7 +86,6 @@ if [ -n "$expected" ]; then
 else
     printf 'GitHub provides no asset digest for %s, relying on the GPG signature\n' "$name"
 fi
-printf '%s  %s\n' "$sum" "$name" > "/work/dist/UPSTREAM-SHA256SUMS"
 
 root=$appdir/usr/lib/arx-libertatis
 mkdir -p "$root"

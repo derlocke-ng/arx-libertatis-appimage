@@ -46,7 +46,6 @@ The build verifies the upstream tarball before repacking:
 Each release also contains:
 
 - `SHA256SUMS`: hashes of the files in the release. Check with `sha256sum -c SHA256SUMS --ignore-missing`.
-- `UPSTREAM-SHA256SUMS`: the SHA-256 of the upstream tarball that was repacked.
 - Signed build provenance: `gh attestation verify Arx-Libertatis-<version>-x86_64.AppImage --repo derlocke-ng/arx-libertatis-appimage`.
 
 ## How releases are made

@@ -147,7 +147,6 @@ jobs:
             dist/Arx-Libertatis-*.AppImage
             dist/Arx-Libertatis-*.AppImage.zsync
             dist/SHA256SUMS
-            dist/UPSTREAM-SHA256SUMS
 
       - name: Create release
         env:
@@ -158,8 +157,7 @@ jobs:
           set -eu
           gh release create "v$v" \
             --title "Arx Libertatis $v" \
-            --notes "Unofficial AppImage repack of the official Arx Libertatis $v Linux x86_64 release (https://github.com/arx/ArxLibertatis/releases/tag/$v). The upstream tarball was verified against the Arx Libertatis release GPG key (444E73FCC85D4D768292491AF87D7DF750859A5E) before repacking; UPSTREAM-SHA256SUMS lists its SHA256. Verify provenance with: gh attestation verify Arx-Libertatis-$v-x86_64.AppImage --repo $GH_REPO. Game data from Arx Fatalis is not included. Not affiliated with or endorsed by the Arx Libertatis team." \
+            --notes "Unofficial AppImage repack of the official Arx Libertatis $v Linux x86_64 release (https://github.com/arx/ArxLibertatis/releases/tag/$v). The upstream tarball was verified against the Arx Libertatis release GPG key (444E73FCC85D4D768292491AF87D7DF750859A5E) before repacking. Verify provenance with: gh attestation verify Arx-Libertatis-$v-x86_64.AppImage --repo $GH_REPO. Game data from Arx Fatalis is not included. Not affiliated with or endorsed by the Arx Libertatis team." \
             "dist/Arx-Libertatis-$v-x86_64.AppImage" \
             "dist/Arx-Libertatis-$v-x86_64.AppImage.zsync" \
-            dist/SHA256SUMS \
-            dist/UPSTREAM-SHA256SUMS
+            dist/SHA256SUMS
