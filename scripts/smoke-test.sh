@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs inside a throwaway container: extracts the AppImage and checks that the
 # bundled binaries resolve their libraries and start (no game data or display
-# is needed for --version and --list-dirs).
+# is needed for --help and --list-dirs).
 set -eu
 
 if [ "$#" -ne 2 ]; then
@@ -24,15 +24,17 @@ for f in arx arxtool innoextract bsdtar; do
     fi
 done
 
-./squashfs-root/AppRun --version >"$work/version.log" 2>&1 || {
-    cat "$work/version.log" >&2
-    exit 1
-}
-cat "$work/version.log"
-if ! grep -q "$2" "$work/version.log"; then
-    printf 'version output does not mention %s\n' "$2" >&2
+first=$(head -n 1 squashfs-root/usr/lib/arx-libertatis/VERSION)
+if [ "$first" != "Arx Libertatis $2" ]; then
+    printf 'unexpected bundled version: %s\n' "$first" >&2
     exit 1
 fi
+
+./squashfs-root/AppRun --help >"$work/help.log" 2>&1 || {
+    cat "$work/help.log" >&2
+    exit 1
+}
+grep -q -- '--list-dirs' "$work/help.log"
 
 ./squashfs-root/AppRun --list-dirs >"$work/dirs.log" 2>&1 || {
     cat "$work/dirs.log" >&2
