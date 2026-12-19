@@ -12,8 +12,11 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
+      - name: Checkout
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        # actions/checkout cannot fetch from SHA-256 repositories.
+        run: git clone --depth 1 --branch "$REF" "https://github.com/$REPO" .
       - name: shellcheck
         run: shellcheck AppRun build.sh scripts/*.sh
