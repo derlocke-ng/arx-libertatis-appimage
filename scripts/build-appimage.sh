@@ -93,7 +93,7 @@ mkdir -p "$root"
 tar --no-same-owner --no-same-permissions --strip-components=1 \
     -xJf "$work/$name" -C "$root"
 
-if [ "$(cat "$root/VERSION")" != "$version" ]; then
+if [ "$(head -n 1 "$root/VERSION")" != "Arx Libertatis $version" ]; then
     printf 'VERSION file does not match %s\n' "$version" >&2
     exit 1
 fi
